@@ -1,48 +1,36 @@
-# nomos-website
-# Philonomosian Society Website
-
-for Georgetown University's Philonomosian Society, developed by **Hoya Developers**.
-
-## About
-
-This project aims to replace the Society's existing Google Site with a modern, responsive, and interactive website. The new platform will improve access to Society information, events, and resources while making it easier for officers to manage and update content.
-
-## Features
-
-- Responsive design for desktop and mobile.
-- Live events calendar integration.
-- Interactive member and board directories.
-- Society resolutions and historical records.
-- Membership interest forms.
-- Integration with existing Google Workspace tools.
-
-## Tech Stack
-
-*To be determined.*
-
-Potential technologies include Next.js, Google Apps Script, Google Sheets, and Google Calendar.
-
-## Development Team
-
-**Hoya Developers | Fall 2026**
-
-- Arthi Vithiananthan — Project Manager
-- Lia Nafe — Developer
-- Ty Jones — Developer
-- Jakob Weir — Developer
-- Aditi Pyakurel — Developer
-- Kevin Rand — Developer
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
 
-Setup and installation instructions will be added once the development environment and technology stack have been finalized.
+First, run the development server:
 
-## Project Timeline
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-**Target Launch:** Early December 2026
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-The project will progress through requirements gathering, design, development, integrations, testing, and deployment.
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
----
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Developed in collaboration with Georgetown University's Philonomosian Society.
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
