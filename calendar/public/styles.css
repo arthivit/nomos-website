@@ -1,0 +1,677 @@
+/* =====================================================
+   PHILONOMOSIAN SOCIETY — CALENDAR
+   ===================================================== */
+
+:root {
+  --navy: #122544;
+  --navy-dark: #0c1a31;
+  --navy-light: #1d365c;
+  --gold: #c4a35a;
+  --gold-dark: #8c6d2c;
+  --page: #f6f4ef;
+  --white: #ffffff;
+  --text: #22252b;
+  --gray: #646a74;
+  --border: #ddd8cc;
+
+  --heading-font: "EB Garamond", Georgia, "Times New Roman", serif;
+  --body-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  font-family: var(--heading-font);
+  font-weight: 600;
+}
+
+a {
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background-color: var(--gold);
+  color: var(--navy);
+  font-family: var(--heading-font);
+  font-size: 22px;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.brand:hover .brand-mark {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  color: #fff;
+}
+
+.brand-name {
+  font-family: var(--heading-font);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.site-nav > a,
+.nav-menu summary {
+  position: relative;
+  display: inline-block;
+  color: #d6dbe4;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+/*
+   Underlines animate their WIDTH instead of using scaleX.
+   This keeps the line a constant 1px thick throughout the
+   animation and avoids the visual thinning/aliasing that
+   can happen when a 1px line is transformed.
+*/
+
+.site-nav > a::after,
+.nav-menu summary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+
+  display: block;
+  width: 0;
+  height: 1px;
+  min-height: 1px;
+  border: 0;
+  background-color: var(--gold);
+
+  opacity: 0.4;
+
+  transition:
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    background-color 0.4s ease;
+
+  pointer-events: none;
+}
+
+.site-nav > a:hover::after,
+.site-nav > a:focus-visible::after,
+.nav-menu:hover summary::before,
+.nav-menu:focus-within summary::before,
+.nav-menu[open] summary::before {
+  width: 100%;
+  opacity: 1;
+  background-color: var(--gold);
+}
+
+.site-nav > a:hover,
+.site-nav > a:focus-visible,
+.nav-menu summary:hover {
+  color: #fff;
+}
+
+.site-nav > a[aria-current="page"] {
+  color: var(--gold);
+}
+
+/* About Us dropdown */
+
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu summary {
+  list-style: none;
+  user-select: none;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu summary::after {
+  content: " ▾";
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
+.nav-menu[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  z-index: 100;
+  min-width: 225px;
+  margin-top: 8px;
+  padding: 10px 0;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0s linear 0.22s;
+}
+
+/* Open on hover, keyboard focus, or the HTML open state */
+
+.nav-menu:hover .nav-dropdown,
+.nav-menu:focus-within .nav-dropdown,
+.nav-menu[open] .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0s;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.nav-dropdown a:hover {
+  padding-left: 22px;
+  color: var(--navy);
+  background: var(--page);
+}
+
+.site-nav a:focus-visible,
+.nav-menu summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* =====================================================
+   PAGE TITLE
+   ===================================================== */
+
+.page-title {
+  padding-top: 42px;
+  padding-bottom: 44px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.page-title h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+.page-title > p:last-child {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #c3cad6;
+  font-size: 17px;
+}
+
+/* =====================================================
+   CALENDAR SECTION
+   ===================================================== */
+
+.calendar-section {
+  padding-top: 44px;
+  padding-bottom: 64px;
+}
+
+.calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.calendar-heading h2 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.calendar-heading p {
+  margin: 6px 0 0;
+  color: var(--gray);
+  font-size: 15px;
+}
+
+/* Google Calendar button */
+
+.calendar-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(18, 37, 68, 0.12);
+}
+
+.calendar-button span {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.calendar-button:hover {
+  background: var(--navy-light);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(18, 37, 68, 0.2);
+}
+
+.calendar-button:active {
+  transform: translateY(0);
+}
+
+.calendar-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Calendar container */
+
+.calendar-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: 0 4px 16px rgba(18, 37, 68, 0.07);
+  transition: box-shadow var(--transition);
+}
+
+.calendar-card:hover {
+  box-shadow: 0 8px 24px rgba(18, 37, 68, 0.11);
+}
+
+/* Calendar toolbar */
+
+.calendar-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 18px;
+  background: #fbfaf7;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #668c68;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(102, 140, 104, 0.12);
+}
+
+.calendar-timezone {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* Calendar iframe */
+
+.calendar-frame {
+  position: relative;
+  width: 100%;
+  background: #fff;
+}
+
+.calendar-frame iframe {
+  display: block;
+  width: 100%;
+  height: 750px;
+  border: 0;
+}
+
+/* Calendar note */
+
+.calendar-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 15px 18px;
+  background: rgba(196, 163, 90, 0.09);
+  border-left: 3px solid var(--gold);
+}
+
+.note-icon {
+  color: var(--gold-dark);
+  font-size: 18px;
+}
+
+.calendar-note p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+  background: var(--navy-dark);
+  color: #c3cad6;
+  font-size: 14px;
+  border-top: 4px solid var(--gold);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 72px;
+  padding-top: 32px;
+  padding-bottom: 24px;
+}
+
+.footer-row p {
+  margin: 0;
+}
+
+.footer-title {
+  margin-bottom: 4px !important;
+  color: var(--gold);
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration-color: rgba(196, 163, 90, 0.6);
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.copyright {
+  margin: 0 auto;
+  padding-top: 14px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #8f99aa;
+  font-size: 13px;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 860px) {
+  .header-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .site-nav {
+    width: 100%;
+    gap: 12px 22px;
+  }
+
+  .calendar-heading {
+    align-items: flex-start;
+  }
+
+  .calendar-frame iframe {
+    height: 700px;
+  }
+}
+
+/* =====================================================
+   PHONE RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 560px) {
+  .wrap {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .header-row {
+    gap: 14px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .site-nav {
+    gap: 14px 18px;
+  }
+
+  .site-nav > a,
+  .nav-menu summary {
+    font-size: 14px;
+  }
+
+  .nav-dropdown {
+    left: 0;
+    min-width: 205px;
+  }
+
+  .page-title {
+    padding-top: 32px;
+    padding-bottom: 34px;
+  }
+
+  .page-title h1 {
+    font-size: 42px;
+  }
+
+  .page-title > p:last-child {
+    font-size: 15px;
+  }
+
+  .calendar-section {
+    padding-top: 32px;
+    padding-bottom: 42px;
+  }
+
+  .calendar-heading {
+    gap: 16px;
+  }
+
+  .calendar-heading h2 {
+    font-size: 30px;
+  }
+
+  .calendar-button {
+    width: 100%;
+  }
+
+  .calendar-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-frame iframe {
+    height: 680px;
+  }
+
+  .calendar-note {
+    padding: 13px;
+  }
+
+  .footer-row {
+    gap: 22px;
+  }
+}
+
+/* =====================================================
+   TOUCHSCREEN NAVIGATION
+   Hover is disabled on touch devices; tap toggles <details>.
+   ===================================================== */
+
+@media (hover: none) {
+  .nav-menu:hover .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
+  .nav-menu[open] .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

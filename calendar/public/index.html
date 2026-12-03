@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar | The Philonomosian Society</title>
+  <meta name="description" content="Explore upcoming events and meetings of the Philonomosian Society of Georgetown University.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23122544'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23c4a35a' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+
+      <a class="brand" href="https://sites.google.com/view/philonomosian/home">
+        <span class="brand-mark" aria-hidden="true">Φ</span>
+        <span class="brand-name">The Philonomosian Society</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://sites.google.com/view/philonomosian/home">Home</a>
+
+        <details class="nav-menu">
+          <summary>About Us</summary>
+          <div class="nav-dropdown">
+            <a href="https://sites.google.com/view/philonomosian/about-us/our-history">Our History</a>
+            <a href="https://sites.google.com/view/philonomosian/about-us/debate-archives">Debate Archives</a>
+            <a href="https://sites.google.com/view/philonomosian/about-us/constitution">Constitution</a>
+            <a href="https://sites.google.com/view/philonomosian/about-us/leadership-and-contact">Leadership and Contact</a>
+          </div>
+        </details>
+
+        <a href="https://sites.google.com/view/philonomosian/photo-gallery">Photo Gallery</a>
+        <a href="/">Members</a>
+        <a href="/" aria-current="page">Calendar</a>
+      </nav>
+
+    </div>
+
+    <div class="wrap page-title">
+      <p class="eyebrow">The Philonomosian Society · Georgetown University</p>
+      <h1>Society Calendar</h1>
+      <p>Stay informed about upcoming meetings, debates, and Society events.</p>
+    </div>
+
+  </header>
+
+  <main class="wrap">
+
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+
+      <div class="calendar-heading">
+        <div>
+          <span class="section-label">Stay Connected</span>
+          <h2 id="calendar-heading">Upcoming Events</h2>
+          <p>Explore our calendar to see what's happening in the Society.</p>
+        </div>
+
+        <a
+          class="calendar-button"
+          href="https://calendar.google.com/calendar/u/0/r?cid=c_41d8060d79ea49148ca074d977f646f50deeba7700198d4f4b11e9741f262be5%40group.calendar.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span aria-hidden="true">↗</span>
+          Open in Google Calendar
+        </a>
+      </div>
+
+      <div class="calendar-card">
+
+        <div class="calendar-topbar">
+          <div class="calendar-indicator">
+            <span class="status-dot"></span>
+            Society Events
+          </div>
+
+          <span class="calendar-timezone">Eastern Time · EST/EDT</span>
+        </div>
+
+        <div class="calendar-frame">
+          <iframe
+            id="society-calendar"
+            title="Philonomosian Society Google Calendar"
+            src="https://calendar.google.com/calendar/embed?src=c_41d8060d79ea49148ca074d977f646f50deeba7700198d4f4b11e9741f262be5%40group.calendar.google.com&ctz=America%2FNew_York"
+            frameborder="0"
+            scrolling="no"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+      </div>
+
+      <div class="calendar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <p>
+          For the most up-to-date event information, check the calendar regularly.
+          You can also open it directly in Google Calendar to view or save events.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap footer-row">
+
+      <div>
+        <p class="footer-title">Meetings</p>
+        <p>
+          Wednesdays, 8:00–10:00 p.m.<br>
+          Room 415, Rafik B. Hariri Building
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-title">Join</p>
+        <p>
+          Membership is open to the undergraduate and graduate community.<br>
+          <a href="https://sites.google.com/view/philonomosian/about-us/leadership-and-contact">
+            Leadership and Contact
+          </a>
+        </p>
+      </div>
+
+    </div>
+
+    <p class="wrap copyright">
+      The Philonomosian Society © <span id="year"></span> | All Rights Reserved.
+    </p>
+
+  </footer>
+
+  <script src="/script.js"></script>
+
+</body>
+</html>
